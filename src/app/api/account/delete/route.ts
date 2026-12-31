@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
+import { serverKey } from '@/lib/server-key';
 
 /**
  * Deletes the auth.users row after unwavering.delete_my_data() has wiped
- * app tables. Requires SUPABASE_SERVICE_ROLE_KEY on the server.
+ * app tables. Requires SUPABASE_SECRET_KEY (or the old SUPABASE_SERVICE_ROLE_KEY) on the server.
  */
 export async function POST(req: NextRequest) {
   const auth = req.headers.get('authorization') ?? '';
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const service = serverKey();
   if (!url || !anon) {
     return NextResponse.json({ error: 'Misconfigured' }, { status: 500 });
   }

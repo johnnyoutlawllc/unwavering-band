@@ -6,6 +6,7 @@ import {
   roundCell,
   type GeocodeLabel,
 } from '@/lib/geocode';
+import { serverKey } from '@/lib/server-key';
 
 type CellIn = { latitude: number; longitude: number };
 
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const service = serverKey();
   const apiKey =
     process.env.LOCATIONIQ_API_KEY?.trim() ||
     process.env.LOCATION_IQ_KEY?.trim();
